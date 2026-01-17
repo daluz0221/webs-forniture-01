@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+
+@theme {
+  /* ==== Primary Theme ==== */
+  --color-primary-50:  #fdfcfb;
+  --color-primary-100: #f9f6f2;
+  --color-primary-200: #eee6da;
+  --color-primary-300: #e3d6c2;
+  --color-primary-400: #cdaf8c;
+  --color-primary-500: #a67c52;
+  --color-primary-600: #8b613d;
+  --color-primary-700: #6d4c31;
+  --color-primary-800: #4d3622;
+  --color-primary-900: #2d2014;
+
+  --color-accent: #2d3436;
+
+  /* ==== Wood Theme ==== */
+  --color-wood-50:  #fdf8f4;
+  --color-wood-100: #f7ede2;
+  --color-wood-200: #edd6c1;
+  --color-wood-300: #deb797;
+  --color-wood-400: #cd936a;
+  --color-wood-500: #c07a4b;
+  --color-wood-600: #b1633d;
+  --color-wood-700: #944f34;
+  --color-wood-800: #774130;
+  --color-wood-900: #61372a;
+  --color-wood-950: #341b14;
+
+  /* ==== Fonts ==== */
+  --font-sans: Inter, sans-serif;
+  --font-display: Montserrat, sans-serif;
+  --font-serif: "Playfair Display", serif;
+}

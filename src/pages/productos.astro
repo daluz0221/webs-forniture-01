@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const products = [
+  {
+    id: 'minimalista',
+    title: 'El Minimalista',
+    description: 'Un escritorio diseñado para la claridad mental. Líneas puras en Roble Blanco que eliminan las distracciones visuales.',
+    image: 'https://images.unsplash.com/photo-1544450173-8c8d2af0c29c?auto=format&fit=crop&q=80&w=1000',
+    includes: ['Tablero de roble macizo 40mm', 'Patas de acero templado mate', 'Hueco oculto para cables', 'Acabado en aceite natural'],
+    forWho: 'Ideal para creativos y profesionales que trabajan en el hogar y buscan un espacio libre de ruidos visuales.',
+    price: 'Desde 850€'
+  },
+  {
+    id: 'ejecutivo',
+    title: 'Ejecutivo Nogal',
+    description: 'Poder y presencia. Una pieza imponente tallada en Nogal Americano con detalles en cuero premium.',
+    image: 'https://images.unsplash.com/photo-1519789148387-597f771421c4?auto=format&fit=crop&q=80&w=1000',
+    includes: ['Nogal seleccionado a mano', 'Gestión de energía integrada', 'Cajonera oculta con cierre suave', 'Alfombrilla de cuero incrustada'],
+    forWho: 'Para directivos y amantes de lo clásico que desean un mueble que transmita autoridad y elegancia.',
+    price: 'Desde 1.450€'
+  }
+];
+---
+
+<Layout title="Nuestros Productos">
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h1 class="text-4xl md:text-5xl mb-6">Colección de Autor</h1>
+        <p class="text-wood-600 text-xl max-w-3xl mx-auto">
+          Cada pieza es producida bajo demanda, permitiendo personalizar dimensiones y acabados para que encajen perfectamente en tu vida.
+        </p>
+      </div>
+
+      <div class="space-y-32">
+        {products.map((product, index) => (
+          <div class={`flex flex-col lg:items-center gap-12 lg:gap-20 ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}>
+            <div class="w-full lg:w-1/2">
+              <div class="relative group">
+                <div class="absolute -inset-4 bg-wood-100 rounded-xl -rotate-2 transition-transform group-hover:rotate-0"></div>
+                <img 
+                  src={product.image} 
+                  alt={product.title}
+                  class="relative rounded-lg shadow-2xl w-full h-[500px] object-cover"
+                />
+              </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+              <span class="text-wood-500 font-semibold tracking-widest uppercase text-sm">Colección 2024</span>
+              <h2 class="text-3xl md:text-4xl mt-2 mb-6">{product.title}</h2>
+              <p class="text-wood-700 text-lg mb-8 leading-relaxed">
+                {product.description}
+              </p>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <div>
+                  <h4 class="font-bold text-wood-900 mb-3 text-sm flex items-center">
+                    <span class="w-5 h-[2px] bg-wood-400 mr-2"></span> ¿QUÉ INCLUYE?
+                  </h4>
+                  <ul class="text-wood-600 text-sm space-y-2">
+                    {product.includes.map(item => (
+                      <li class="flex items-start">
+                        <span class="text-wood-400 mr-2">•</span> {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="font-bold text-wood-900 mb-3 text-sm flex items-center">
+                    <span class="w-5 h-[2px] bg-wood-400 mr-2"></span> ¿PARA QUIÉN ES?
+                  </h4>
+                  <p class="text-wood-600 text-sm leading-relaxed italic">"{product.forWho}"</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-6">
+                <div>
+                  <span class="block text-wood-400 text-xs uppercase tracking-tighter">Inversión estimada</span>
+                  <span class="text-2xl font-serif text-wood-900">{product.price}</span>
+                </div>
+                <a 
+                  href="/contacto" 
+                  class="flex-grow text-center bg-wood-800 text-white px-8 py-4 rounded hover:bg-wood-700 transition-colors shadow-lg font-medium"
+                >
+                  Configurar y Comprar
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

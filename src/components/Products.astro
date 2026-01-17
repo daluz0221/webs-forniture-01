@@ -1,0 +1,54 @@
+---
+const products = [
+  {
+    name: "Nordic Minimalist",
+    desc: "Madera de roble claro, líneas puras y sistema de gestión de cables oculto.",
+    img: "https://images.unsplash.com/photo-1593062096033-9a26b09da705?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    name: "Dark Walnut Pro",
+    desc: "Nogal macizo con patas de acero mate. Elegancia y robustez para ejecutivos.",
+    img: "https://images.unsplash.com/photo-1530124566582-aa61dd3c9dca?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    name: "Creative Lift",
+    desc: "Escritorio elevable con superficie de bambú. Cambia tu perspectiva.",
+    img: "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?q=80&w=800&auto=format&fit=crop"
+  }
+];
+---
+<section id="productos" class="py-24 bg-primary-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-end mb-12">
+      <div>
+        <h2 class="text-3xl lg:text-4xl font-display font-bold text-primary-900">Nuestros modelos base</h2>
+        <p class="mt-2 text-gray-600 italic">Punto de partida para tu personalización total.</p>
+      </div>
+      <a href="/servicios" class="hidden md:flex items-center text-primary-600 font-bold hover:gap-2 transition-all">
+        Ver servicios adicionales 
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+      </a>
+    </div>
+    
+    <div class="grid md:grid-cols-3 gap-8">
+      {products.map(p => (
+        <div class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-primary-100 hover:shadow-xl transition-all duration-300">
+          <div class="h-64 overflow-hidden">
+            <img src={p.img} alt={p.name} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-primary-900">{p.name}</h3>
+            <p class="mt-2 text-gray-600 text-sm leading-relaxed">{p.desc}</p>
+            <button class="mt-6 w-full py-3 rounded-lg border-2 border-primary-600 text-primary-600 font-bold hover:bg-primary-600 hover:text-white transition-colors">
+              Personalizar este modelo
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 md:hidden">
+      <a href="/servicios" class="block text-center text-primary-600 font-bold underline">Ver servicios adicionales</a>
+    </div>
+  </div>
+</section>
