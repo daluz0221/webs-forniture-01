@@ -1,10 +1,26 @@
 ---
 import Footer from '../components/Footer.astro';
 import Navigation from '../components/Navigation.astro';
+import type { HeaderLink } from '../interfaces/shared';
 import '../styles/global.css'
 interface Props {
   title: string;
 }
+
+const headerLinks: HeaderLink[] = [
+  {
+    link: "Productos",
+    is_active: false
+  },
+  {
+    link: "Nosotros",
+    is_active: false
+  },
+  {
+    link: "Contacto",
+    is_active: true
+  }
+]
 
 const { title } = Astro.props;
 ---
@@ -23,7 +39,11 @@ const { title } = Astro.props;
     <title>{title} | Artisan Desks</title>
   </head>
   <body class="bg-primary-50 text-accent antialiased">
-    <Navigation />
+    <Navigation
+      links={headerLinks}
+      slogan='ARTISAN'
+      subslogan='DESKS'
+    />
     <slot />
     <Footer />
   </body>

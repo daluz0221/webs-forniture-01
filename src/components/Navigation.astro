@@ -1,17 +1,33 @@
 ---
+import type { HeaderLink } from '../interfaces/shared'
+
+
+interface Props {
+  links: HeaderLink[],
+  slogan: string;
+  subslogan?: string;
+}
+
+
+const { links, slogan, subslogan } = Astro.props;
 ---
 <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-primary-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between h-20 items-center">
       <div class="flex-shrink-0 flex items-center">
-        <span class="text-2xl font-display font-bold text-primary-800 tracking-tighter">ARTISAN<span class="text-primary-500">DESKS</span></span>
+        <a href="/" class="text-2xl font-display font-bold text-primary-800 tracking-tighter">{slogan}
+          {
+            subslogan && (<span class="text-primary-500">{subslogan}</span>)
+          }
+        </a>
       </div>
       <div class="hidden md:block">
         <div class="ml-10 flex items-baseline space-x-8">
-          <a href="/productos" class="text-accent hover:text-primary-600 font-medium transition-colors">Productos</a>
-          <a href="/nosotros" class="text-accent hover:text-primary-600 font-medium transition-colors">Nosotros</a>
-          <a href="/contacto" class="text-accent hover:text-primary-600 font-medium transition-colors">contáctanos</a>
-          <a href="#" class="bg-primary-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-primary-700 transition-all shadow-md">Diseñar ahora</a>
+          {
+            links.map( ({link, is_active}) => (
+              <a href={`/${link.toLowerCase()}`} class={`${ !is_active ? 'text-accent hover:text-primary-600 font-medium transition-colors' : 'bg-primary-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-primary-700 transition-all shadow-md' }`}>{link}</a>
+            ))
+          }
         </div>
       </div>
     </div>

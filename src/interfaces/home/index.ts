@@ -1,0 +1,6 @@
+export * from './benefits'
+export * from './services'
+export * from './products'
+export * from './steps'
+export * from './about'
+export * from './testimonios'

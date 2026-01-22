@@ -8,17 +8,122 @@ import Process from '../components/Process.astro';
 import AboutTeaser from '../components/AboutTeaser.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CTA from '../components/CTA.astro';
-import Footer from '../components/Footer.astro';
+
+
+
+const benefits = [
+  {
+    title: "Ergonomía sin compromisos",
+    description: "Cada centímetro se ajusta a tu postura natural, eliminando el dolor de espalda y cuello.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+  },
+  {
+    title: "Enfócate en lo importante",
+    description: "Gestión de cables integrada y espacios inteligentes para mantener tu mente despejada.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>`
+  },
+  {
+    title: "Expresa tu estilo",
+    description: "Tú eliges la madera, el acabado y las dimensiones. Una pieza única que cuenta tu historia.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>`
+  }
+];
+
+const products = [
+  {
+    name: "Nordic Minimalist",
+    shortDescription: "Madera de roble claro, líneas puras y sistema de gestión de cables oculto.",
+    image: "https://images.unsplash.com/photo-1593062096033-9a26b09da705?q=80&w=800&auto=format&fit=crop",
+    urlText: "Personalizar este modelo",
+    url: "otro-texto"
+  },
+  {
+    name: "Dark Walnut Pro",
+    shortDescription: "Nogal macizo con patas de acero mate. Elegancia y robustez para ejecutivos.",
+    image: "https://images.unsplash.com/photo-1530124566582-aa61dd3c9dca?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    name: "Creative Lift",
+    shortDescription: "Escritorio elevable con superficie de bambú. Cambia tu perspectiva.",
+    image: "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?q=80&w=800&auto=format&fit=crop",
+    url: "texto-de-slug"
+  }
+];
+
+const steps = [
+  { title: "Diseño Online", description: "Eliges dimensiones, maderas y accesorios en nuestro configurador 3D." },
+  { title: "Corte Artesanal", description: "Nuestros artesanos seleccionan y trabajan la madera de forma sostenible." },
+  { title: "Envío y Montaje", description: "Recibes tu escritorio listo para usar en la puerta de tu casa." },
+];
+
+const aboutMetrics = [
+  {metrica: "10+", text: "años de oficio"},
+  {metrica: "100%", text: "madera local"},
+]
+
+
+
+const testimonials = [
+  { author: "Lucía Fernández", role: "Diseñadora UX", content: "Es el primer escritorio que realmente se adapta a mi altura. Mi dolor de espalda desapareció en una semana.", rating: 5 },
+  { author: "Carlos Ruiz", role: "Arquitecto", content: "La calidad del nogal es impresionante. Se nota el trabajo artesanal en cada esquina.", rating: 5 }
+];
+
+const TestimonialMetrics = [
+  {metric: "2.5k+", text: "Escritorios"},
+  {metric: "4.9/5", text: "Satisfacción"},
+  {metric: "100%", text: "FSC Certified"},
+  {metric: "15", text: "Garantía en años"},
+
+]
+
 ---
 
 <Layout title="Escritorios Personalizados Online">
   <main>
-    <Hero />
-    <Benefits />
-    <Products />
-    <Process />
-    <AboutTeaser />
-    <Testimonials />
-    <CTA />
+    <Hero 
+      headline="Tu espacio de trabajo, "
+      highlightWord="redefinido."
+      subheadline="No te adaptes a tu escritorio. Diseñamos piezas artesanales a medida que potencian tu productividad y reflejan tu personalidad única."
+      imageUrl="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=1000&auto=format&fit=crop"
+      imageAlt='Escritorio de madera premium'
+      textCta="Empieza tu diseño"
+      urlCta="#procesos"
+    />
+
+    <Benefits 
+      title="Diseñado por ti, para ti"
+      subtitle="Porque tu mejor trabajo requiere un soporte a la altura."
+      benefits={benefits}
+    />
+
+    <Products 
+        title='Nuestros modelos base'
+        subtitle='Punto de partida para tu personalización total.'
+        url='Ver servicios extra'
+        products={products}
+    />
+
+    <Process 
+      title='De nuestra mente a tu oficina'
+      steps={steps}
+    />
+    <AboutTeaser 
+      title="Misión: Dignificar cada hora de tu trabajo"
+      text=" Creemos que un escritorio no es solo un mueble, sino el altar de tus ideas. Fusionamos tecnología moderna con carpintería tradicional para crear legados, no productos."
+      urlText="Conoce nuestra historia "
+      url=""
+      metricas={ aboutMetrics }
+    />
+    <Testimonials 
+      title='Lo que dicen nuestros clientes'
+      testimonials={testimonials}
+      metrics={TestimonialMetrics}
+    />
+    <CTA 
+      headline='¿Listo para crear la mejor versión de tu oficina?'
+      subheadline='Nuestros asesores están listos para ayudarte con las medidas y la elección de acabados. Sin compromiso.'
+      buttonText='Hablar con un experto'
+      buttonUrl='contacto'
+    />
   </main>
 </Layout>

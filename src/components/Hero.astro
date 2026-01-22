@@ -1,21 +1,33 @@
 ---
+
+interface Props {
+  headline: string;
+  highlightWord: string;
+  subheadline: string;
+  imageUrl: string;
+  imageAlt: string;
+  textCta: string;
+  urlCta: string;
+}
+
+
+const { headline, subheadline, highlightWord, imageUrl, imageAlt, textCta, urlCta } = Astro.props;
+
+
 ---
 <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
       <div>
         <h1 class="text-5xl lg:text-7xl font-display font-extrabold text-primary-900 leading-tight">
-          Tu espacio de trabajo, <span class="text-primary-600 underline decoration-primary-300">redefinido.</span>
+          { headline } <span class="text-primary-600 underline decoration-primary-300">{highlightWord}</span>
         </h1>
         <p class="mt-6 text-xl text-gray-600 leading-relaxed max-w-xl">
-          No te adaptes a tu escritorio. Diseñamos piezas artesanales a medida que potencian tu productividad y reflejan tu personalidad única.
+          { subheadline }
         </p>
         <div class="mt-10 flex flex-col sm:flex-row gap-4">
-          <a href="#proceso" class="bg-primary-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-primary-700 transition-all shadow-xl hover:shadow-primary-200/50 text-center">
-            Empieza tu diseño
-          </a>
-          <a href="#productos" class="bg-white text-primary-900 border-2 border-primary-200 px-8 py-4 rounded-xl text-lg font-bold hover:bg-primary-50 transition-all text-center">
-            Ver modelos base
+          <a href={urlCta} class="bg-primary-600 text-white px-8 py-4 rounded-xl text-lg font-bold hover:bg-primary-700 transition-all shadow-xl hover:shadow-primary-200/50 text-center">
+            { textCta }
           </a>
         </div>
       </div>
@@ -23,8 +35,8 @@
         <div class="absolute -top-10 -left-10 w-64 h-64 bg-primary-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
         <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-primary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
         <img 
-          src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?q=80&w=1000&auto=format&fit=crop" 
-          alt="Escritorio de madera premium" 
+          src={imageUrl} 
+          alt={imageAlt} 
           class="relative rounded-3xl shadow-2xl border-8 border-white object-cover h-[500px] w-full"
         />
       </div>
