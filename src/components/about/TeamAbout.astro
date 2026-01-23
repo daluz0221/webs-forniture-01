@@ -1,0 +1,24 @@
+---
+
+---
+
+<section class="py-20 bg-primary-50 ">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl text-center mb-16 font-serif">El Equipo Detrás</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {[1, 2, 3, 4].map((num) => (
+          <div class="text-center group">
+            <div class="relative overflow-hidden mb-4 rounded-lg">
+              <img 
+                src={`https://i.pravatar.cc/400?img=${num + 10}`} 
+                alt="Miembro equipo" 
+                class="w-full h-80 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
+              />
+            </div>
+            <h4 class="text-lg font-bold text-wood-900 leading-tight">Master Craft {num}</h4>
+            <p class="text-wood-500 text-sm italic">Especialista en acabados</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>

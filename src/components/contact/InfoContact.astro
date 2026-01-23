@@ -1,0 +1,116 @@
+---
+import type { Schedule } from '../../interfaces/contact'
+
+interface Props {
+    phone?: string;
+    email?: string;
+    phoneText?: string;
+    emailText?: string;
+    mapText?: string;
+    schedule?: Schedule;
+    extraText?: string;
+}
+
+
+const { phone, email, phoneText, emailText, mapText, schedule, extraText } = Astro.props;
+
+---
+
+<div class="space-y-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {
+            phone && (
+                <div class="p-6 bg-wood-100 rounded-lg">
+                    <h3 class="text-wood-900 font-bold mb-4 flex items-center">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="w-5 h-5 mr-2"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                            ></path></svg
+                        >
+                        Llámanos
+                    </h3>
+                    <p class="text-wood-700">{ phone }</p>
+                    <p class="text-wood-500 text-sm mt-1">
+                        { phoneText && "Lunes a Viernes, 9:00 - 18:00" }
+                    </p>
+                </div>
+            )
+        }
+        {
+            email && (
+                <div class="p-6 bg-wood-100 rounded-lg">
+                    <h3 class="text-wood-900 font-bold mb-4 flex items-center">
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="w-5 h-5 mr-2"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            ><rect width="20" height="16" x="2" y="4" rx="2"
+                            ></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                            ></path></svg
+                        >
+                        Escríbenos
+                    </h3>
+                    <p class="text-wood-700">{ email }</p>
+                    <p class="text-wood-500 text-sm mt-1">
+                        { emailText && ("Respondemos en menos de 24h") }
+                    </p>
+                </div>
+            )
+        }
+        
+    </div>
+
+    <div class="rounded-lg overflow-hidden border border-wood-200 shadow-sm">
+        <h3 class="bg-wood-50 px-6 py-4 border-b border-wood-200 font-bold">
+            {mapText}
+        </h3>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126910.75624042649!2d-75.67879303986832!3d6.268842211039846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428ef4e52dddb%3A0x722fd6c39270ac72!2sMedell%C3%ADn%2C%20Antioquia!5e0!3m2!1ses-419!2sco!4v1769142337015!5m2!1ses-419!2sco" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" ></iframe>
+        
+    </div>
+    {
+        schedule && (
+        <div class="bg-wood-900 text-white p-8 rounded-lg">
+        <h3 class="text-xl mb-6 font-serif underline decoration-wood-400">
+            { schedule.title }
+        </h3>
+        <div class="space-y-3">
+            {
+                schedule.scheduleFields.map( ({titlePeriod, titleTime, extraTime}) => (
+                    extraTime ? 
+                    (<div class="flex justify-between text-wood-500">
+                        <span>{titleTime}</span>
+                        <span>{ titlePeriod }</span>
+                    </div>) :
+                    (<div class="flex justify-between border-b border-wood-800 pb-2">
+                        <span>{ titleTime }</span>
+                        <span class="text-wood-400">{ titlePeriod }</span>
+                    </div>)
+                ))
+            }
+        </div>
+        {
+            extraText && (
+                <p class="mt-6 text-xs text-wood-500 italic">
+                    { extraText }
+                </p>
+            )
+        }
+    </div>
+        )
+    }
+
+    
+</div>

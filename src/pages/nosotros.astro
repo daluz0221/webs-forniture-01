@@ -1,125 +1,38 @@
 ---
+import IntroAbout from '../components/about/IntroAbout.astro';
+import HistoryAbout from '../components/about/HistoryAbout.astro';
+import VisionAbout from '../components/about/VisionAbout.astro';
+import DifferentiatorsAbout from '../components/about/DifferentiatorsAbout.astro';
+import TeamAbout from '../components/about/TeamAbout.astro';
 import Layout from '../layouts/Layout.astro';
+import type { IntroAboutI } from '../interfaces/about';
+
+
+const introInfo: IntroAboutI = {
+  title: "Artesanía que trasciende",
+  highlightWord: "generaciones.",
+  description: "En Bosque & Escoplo no fabricamos muebles en serie. Esculpimos piezas únicas pensando en el herencia que dejarás a los que vienen después."
+}
+
 ---
 
 <Layout title="Sobre Nosotros">
-  <!-- Intro Section -->
-  <section class="py-24 bg-wood-100 relative pt-32">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl">
-        <h1 class="text-5xl mb-8">Artesanía que trasciende <span class="text-wood-600 px-2 italic">generaciones.</span></h1>
-        <p class="text-xl text-wood-800 leading-relaxed">
-          En Bosque & Escoplo no fabricamos muebles en serie. Esculpimos piezas únicas pensando en el herencia que dejarás a los que vienen después.
-        </p>
-      </div>
-    </div>
-  </section>
+  <!-- Intro Section, este va -->
+  <IntroAbout 
+    introInfo={introInfo}
+  />
 
-  <!-- Historia -->
-  <section class="py-20 bg-primary-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-        <div>
-          <img 
-            src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000" 
-            alt="Nuestro taller"
-            class="rounded-lg shadow-xl"
-          />
-        </div>
-        <div>
-          <h2 class="text-3xl mb-6">Nuestra Historia</h2>
-          <div class="space-y-4 text-wood-700 leading-relaxed">
-            <p>
-              Todo comenzó en 1995 en un pequeño garaje del norte de España. Nuestro fundador, Mateo Sanz, comenzó restaurando antigüedades antes de darse cuenta de que el mundo necesitaba muebles nuevos construidos con la solidez de los antiguos.
-            </p>
-            <p>
-              Hoy, somos un equipo de 12 maestros artesanos y diseñadores industriales que comparten una misma obsesión: la veta perfecta de la madera y el ensamblaje perfecto.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Historia, este va -->
+  <HistoryAbout />
 
-  <!-- Misión / Visión / Valores -->
-  <section class="py-20 bg-wood-50 border-y border-wood-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-        <div class="p-8 bg-white shadow-sm rounded-lg border border-wood-100">
-          <div class="w-12 h-12 bg-wood-200 rounded-full flex items-center justify-center mb-6 text-wood-700 font-bold italic">M</div>
-          <h3 class="text-xl mb-4">Misión</h3>
-          <p class="text-wood-600 text-sm">Crear mobiliario que sea el centro de hogares inspiradores, promoviendo el diseño consciente y el uso de materiales nobles.</p>
-        </div>
-        <div class="p-8 bg-white shadow-sm rounded-lg border border-wood-100">
-          <div class="w-12 h-12 bg-wood-200 rounded-full flex items-center justify-center mb-6 text-wood-700 font-bold italic">V</div>
-          <h3 class="text-xl mb-4">Visión</h3>
-          <p class="text-wood-600 text-sm">Ser el referente europeo en ebanistería moderna, donde la tradición no se pierde sino que se potencia globalmente.</p>
-        </div>
-        <div class="p-8 bg-white shadow-sm rounded-lg border border-wood-100">
-          <div class="w-12 h-12 bg-wood-200 rounded-full flex items-center justify-center mb-6 text-wood-700 font-bold italic">V</div>
-          <h3 class="text-xl mb-4">Valores</h3>
-          <p class="text-wood-600 text-sm">Sostenibilidad radical, respeto absoluto al material y transparencia total en nuestra cadena de suministro.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Misión / Visión / Valores | este va -->
+  <VisionAbout />
 
-  <!-- Diferenciadores -->
-  <section class="py-24 bg-wood-950 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl text-center mb-16 underline decoration-wood-500 underline-offset-8">¿Por qué elegirnos?</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">01</div>
-          <div>
-            <h4 class="text-xl mb-2">Madera Sostenible Certificada</h4>
-            <p class="text-wood-400 text-sm">Solo trabajamos con bosques gestionados de forma responsable. Por cada mueble, plantamos tres árboles.</p>
-          </div>
-        </div>
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">02</div>
-          <div>
-            <h4 class="text-xl mb-2">Ensambles Sin Tornillos</h4>
-            <p class="text-wood-400 text-sm">Utilizamos técnicas tradicionales de cola de milano y caja y espiga que garantizan una vida útil centenaria.</p>
-          </div>
-        </div>
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">03</div>
-          <div>
-            <h4 class="text-xl mb-2">Trato Directo con el Maestro</h4>
-            <p class="text-wood-400 text-sm">No hay intermediarios. Hablas directamente con el equipo que dará forma a tu madera.</p>
-          </div>
-        </div>
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">04</div>
-          <div>
-            <h4 class="text-xl mb-2">Garantía Vitalicia</h4>
-            <p class="text-wood-400 text-sm">Nuestros muebles no tienen fecha de caducidad. Ofrecemos mantenimiento gratuito cada 5 años.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Diferenciadores | este va -->
+   <DifferentiatorsAbout />
+  
 
-  <!-- Equipo -->
-  <section class="py-20 bg-primary-50 ">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl text-center mb-16 font-serif">El Equipo Detrás</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-        {[1, 2, 3, 4].map((num) => (
-          <div class="text-center group">
-            <div class="relative overflow-hidden mb-4 rounded-lg">
-              <img 
-                src={`https://i.pravatar.cc/400?img=${num + 10}`} 
-                alt="Miembro equipo" 
-                class="w-full h-80 object-cover filter grayscale group-hover:grayscale-0 transition-all duration-500"
-              />
-            </div>
-            <h4 class="text-lg font-bold text-wood-900 leading-tight">Master Craft {num}</h4>
-            <p class="text-wood-500 text-sm italic">Especialista en acabados</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <!-- Equipo | No va-->
+
+  <TeamAbout />
 </Layout>

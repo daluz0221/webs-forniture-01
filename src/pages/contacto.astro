@@ -1,118 +1,59 @@
 ---
+import FormContact from '../components/contact/FormContact.astro';
+import InfoContact from '../components/contact/InfoContact.astro';
 import Layout from '../layouts/Layout.astro';
+
+import type { ScheduleField } from '../interfaces/contact'
+
+
+const schedulefields: ScheduleField[] =  [
+  {
+    titleTime: "Lunes - Jueves",
+    titlePeriod: "09:00 - 18:00",
+    extraTime: false
+  },
+  {
+    titleTime: "viernes",
+    titlePeriod: "09:00 - 14:00",
+    extraTime: false
+  },
+  {
+    titleTime: "Sábado - Domingo",
+    titlePeriod: "Cerrado (Cita previa)",
+    extraTime: true
+  }
+]
+
 ---
 
+
+<!-- Este va completo -->
 <Layout title="Contacto">
   <div class="py-20 bg-primary-50 relative pt-32">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
         
         <!-- Formulario -->
-        <div>
-          <h1 class="text-4xl mb-4 italic">Inicia tu proyecto</h1>
-          <p class="text-wood-600 mb-10 leading-relaxed max-w-md">
-            Cuéntanos qué tienes en mente. Ya sea una personalización de nuestro catálogo o un diseño desde cero, estaremos encantados de darte presupuesto.
-          </p>
-          
-          <form class="space-y-6" action="#" method="POST">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label for="name" class="block text-sm font-medium text-wood-800 mb-2">Nombre completo</label>
-                <input 
-                  type="text" id="name" name="name" required
-                  class="w-full px-4 py-3 rounded border border-wood-200 focus:border-wood-500 focus:ring-1 focus:ring-wood-500 outline-none transition-all bg-wood-50"
-                  placeholder="Pedro Pérez"
-                />
-              </div>
-              <div>
-                <label for="email" class="block text-sm font-medium text-wood-800 mb-2">Email</label>
-                <input 
-                  type="email" id="email" name="email" required
-                  class="w-full px-4 py-3 rounded border border-wood-200 focus:border-wood-500 focus:ring-1 focus:ring-wood-500 outline-none transition-all bg-wood-50"
-                  placeholder="pedro@ejemplo.com"
-                />
-              </div>
-            </div>
-            <div>
-              <label for="subject" class="block text-sm font-medium text-wood-800 mb-2">Asunto</label>
-              <select id="subject" name="subject" class="w-full px-4 py-3 rounded border border-wood-200 focus:border-wood-500 focus:ring-1 focus:ring-wood-500 outline-none transition-all bg-wood-50">
-                <option>Presupuesto escritorio a medida</option>
-                <option>Colaboración profesional</option>
-                <option>Cuidado y mantenimiento</option>
-                <option>Otro motivo</option>
-              </select>
-            </div>
-            <div>
-              <label for="message" class="block text-sm font-medium text-wood-800 mb-2">Tu mensaje</label>
-              <textarea 
-                id="message" name="message" rows="5" required
-                class="w-full px-4 py-3 rounded border border-wood-200 focus:border-wood-500 focus:ring-1 focus:ring-wood-500 outline-none transition-all bg-wood-50"
-                placeholder="Explícanos tu idea..."
-              ></textarea>
-            </div>
-            <button 
-              type="submit" 
-              class="w-full bg-wood-950 text-white font-bold py-4 px-8 rounded hover:bg-wood-800 transition-colors shadow-lg"
-            >
-              Enviar Mensaje
-            </button>
-          </form>
-        </div>
+        <FormContact 
+          formFitle='Inicia tu proyecto'
+          formDescription='Cuéntanos qué tienes en mente. Ya sea una personalización de nuestro catálogo o un diseño desde cero, estaremos encantados de darte presupuesto.'
+          formFields={["name", "email","subject"]}
+          subjectFields={["----", "Comprar", "cotizar"]}
+        />
 
         <!-- Info de contacto y Mapa -->
-        <div class="space-y-12">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <div class="p-6 bg-wood-100 rounded-lg">
-              <h3 class="text-wood-900 font-bold mb-4 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                Llámanos
-              </h3>
-              <p class="text-wood-700">+34 912 345 678</p>
-              <p class="text-wood-500 text-sm mt-1">Lunes a Viernes, 9:00 - 18:00</p>
-            </div>
-            <div class="p-6 bg-wood-100 rounded-lg">
-              <h3 class="text-wood-900 font-bold mb-4 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
-                Escríbenos
-              </h3>
-              <p class="text-wood-700">contacto@bosqueyescoplo.com</p>
-              <p class="text-wood-500 text-sm mt-1">Respondemos en menos de 24h</p>
-            </div>
-          </div>
-
-          <div class="rounded-lg overflow-hidden border border-wood-200 shadow-sm">
-            <h3 class="bg-wood-50 px-6 py-4 border-b border-wood-200 font-bold">Ubicación del Taller</h3>
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d194348.13981035654!2d-3.81962065099!3d40.414385082121765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422997800a3c81%3A0xc436dec1618c2269!2sMadrid!5e0!3m2!1ses!2ses!4v1709214300000!5m2!1ses!2ses" 
-              width="100%" 
-              height="350" 
-              style="border:0;" 
-              allowfullscreen="" 
-              loading="lazy"
-            ></iframe>
-          </div>
-
-          <div class="bg-wood-900 text-white p-8 rounded-lg">
-            <h3 class="text-xl mb-6 font-serif underline decoration-wood-400">Horario de Visitas</h3>
-            <div class="space-y-3">
-              <div class="flex justify-between border-b border-wood-800 pb-2">
-                <span>Lunes - Jueves</span>
-                <span class="text-wood-400">09:00 - 18:00</span>
-              </div>
-              <div class="flex justify-between border-b border-wood-800 pb-2">
-                <span>Viernes</span>
-                <span class="text-wood-400">09:00 - 14:00</span>
-              </div>
-              <div class="flex justify-between text-wood-500">
-                <span>Sábado - Domingo</span>
-                <span>Cerrado (Cita previa)</span>
-              </div>
-            </div>
-            <p class="mt-6 text-xs text-wood-500 italic">
-              * Para visitas al taller, por favor solicita cita previa por teléfono.
-            </p>
-          </div>
-        </div>
+        <InfoContact
+          phone='+34 912 345 678'
+          phoneText='Lunes a Viernes, 9:00 - 18:00'
+          email='contacto@bosqueyescoplo.com'
+          emailText='Respondemos en menos de 24h'
+          mapText='Ubicación del negocio'
+          schedule={{
+            title: 'Horario de Visitas',
+            scheduleFields: schedulefields
+          }}
+          extraText='* Para visitas al taller, por favor solicita cita previa por teléfono.'
+        />
 
       </div>
     </div>

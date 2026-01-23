@@ -10,6 +10,24 @@ import Testimonials from '../components/Testimonials.astro';
 import CTA from '../components/CTA.astro';
 
 
+try{
+  const resp = await fetch('http://localhost:8000/api/cms/home');
+  const data = await resp.json()
+  console.log({data});
+  const heroContent = {
+    headline: data.hero.headline,
+  }}
+  catch(error){
+    const heroContent = {}
+}
+
+
+try {
+  
+} catch (error) {
+  
+}
+
 
 const benefits = [
   {
@@ -76,10 +94,14 @@ const TestimonialMetrics = [
 
 ]
 
+
+
+
 ---
 
 <Layout title="Escritorios Personalizados Online">
   <main>
+    <!-- Cambiar hero -->
     <Hero 
       headline="Tu espacio de trabajo, "
       highlightWord="redefinido."
@@ -90,12 +112,14 @@ const TestimonialMetrics = [
       urlCta="#procesos"
     />
 
+    <!-- Este se usa -->
     <Benefits 
       title="Diseñado por ti, para ti"
       subtitle="Porque tu mejor trabajo requiere un soporte a la altura."
       benefits={benefits}
     />
 
+    <!-- Este se usa -->
     <Products 
         title='Nuestros modelos base'
         subtitle='Punto de partida para tu personalización total.'
@@ -103,10 +127,13 @@ const TestimonialMetrics = [
         products={products}
     />
 
+    <!-- en veremos, iual usemoslo -->
     <Process 
       title='De nuestra mente a tu oficina'
       steps={steps}
     />
+
+    <!-- Este va -->
     <AboutTeaser 
       title="Misión: Dignificar cada hora de tu trabajo"
       text=" Creemos que un escritorio no es solo un mueble, sino el altar de tus ideas. Fusionamos tecnología moderna con carpintería tradicional para crear legados, no productos."
@@ -114,11 +141,14 @@ const TestimonialMetrics = [
       url=""
       metricas={ aboutMetrics }
     />
+    <!-- Este va -->
     <Testimonials 
       title='Lo que dicen nuestros clientes'
       testimonials={testimonials}
       metrics={TestimonialMetrics}
     />
+
+    <!-- Este va -->
     <CTA 
       headline='¿Listo para crear la mejor versión de tu oficina?'
       subheadline='Nuestros asesores están listos para ayudarte con las medidas y la elección de acabados. Sin compromiso.'
