@@ -1,4 +1,6 @@
 ---
+import IntroProducts from '../components/products/IntroProducts.astro';
+import ProductsGrid from '../components/products/ProductsGrid.astro';
 import Layout from '../layouts/Layout.astro';
 
 const products = [
@@ -28,70 +30,16 @@ const products = [
 <Layout title="Nuestros Productos">
   <section class="py-20 bg-primary-50 relative pt-32">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-20">
-        <h1 class="text-4xl md:text-5xl mb-6">Colección de Autor</h1>
-        <p class="text-wood-600 text-xl max-w-3xl mx-auto">
-          Cada pieza es producida bajo demanda, permitiendo personalizar dimensiones y acabados para que encajen perfectamente en tu vida.
-        </p>
-      </div>
+      <IntroProducts 
+        title='Colección de Autor'
+        description='        Cada pieza es producida bajo demanda, permitiendo personalizar dimensiones y acabados para que encajen perfectamente en tu vida.'
+      />
 
-      <div class="space-y-32">
-        {products.map((product, index) => (
-          <div class={`flex flex-col lg:items-center gap-12 lg:gap-20 ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'}`}>
-            <div class="w-full lg:w-1/2">
-              <div class="relative group">
-                <div class="absolute -inset-4 bg-wood-100 rounded-xl -rotate-2 transition-transform group-hover:rotate-0"></div>
-                <img 
-                  src={product.image} 
-                  alt={product.title}
-                  class="relative rounded-lg shadow-2xl w-full h-[500px] object-cover"
-                />
-              </div>
-            </div>
-            <div class="w-full lg:w-1/2">
-              <span class="text-wood-500 font-semibold tracking-widest uppercase text-sm">Colección 2024</span>
-              <h2 class="text-3xl md:text-4xl mt-2 mb-6">{product.title}</h2>
-              <p class="text-wood-700 text-lg mb-8 leading-relaxed">
-                {product.description}
-              </p>
-              
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                <div>
-                  <h4 class="font-bold text-wood-900 mb-3 text-sm flex items-center">
-                    <span class="w-5 h-[2px] bg-wood-400 mr-2"></span> ¿QUÉ INCLUYE?
-                  </h4>
-                  <ul class="text-wood-600 text-sm space-y-2">
-                    {product.includes.map(item => (
-                      <li class="flex items-start">
-                        <span class="text-wood-400 mr-2">•</span> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h4 class="font-bold text-wood-900 mb-3 text-sm flex items-center">
-                    <span class="w-5 h-[2px] bg-wood-400 mr-2"></span> ¿PARA QUIÉN ES?
-                  </h4>
-                  <p class="text-wood-600 text-sm leading-relaxed italic">"{product.forWho}"</p>
-                </div>
-              </div>
+    
+      <ProductsGrid 
+        products={products}
+      />
 
-              <div class="flex items-center gap-6">
-                <div>
-                  <span class="block text-wood-400 text-xs uppercase tracking-tighter">Inversión estimada</span>
-                  <span class="text-2xl font-serif text-wood-900">{product.price}</span>
-                </div>
-                <a 
-                  href="/contacto" 
-                  class="flex-grow text-center bg-wood-800 text-white px-8 py-4 rounded hover:bg-wood-700 transition-colors shadow-lg font-medium"
-                >
-                  Configurar y Comprar
-                </a>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   </section>
 </Layout>

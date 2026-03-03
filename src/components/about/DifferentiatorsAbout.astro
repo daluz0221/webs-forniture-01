@@ -1,39 +1,35 @@
 ---
 
+interface Differenciators {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  title: string;
+  differenciators: Differenciators[]
+}
+
+const { title, differenciators } = Astro.props;
+
 ---
 
 <section class="py-24 bg-wood-950 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl text-center mb-16 underline decoration-wood-500 underline-offset-8">¿Por qué elegirnos?</h2>
+      <h2 class="text-3xl text-center mb-16 underline decoration-wood-500 underline-offset-8">{title}</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">01</div>
-          <div>
-            <h4 class="text-xl mb-2">Madera Sostenible Certificada</h4>
-            <p class="text-wood-400 text-sm">Solo trabajamos con bosques gestionados de forma responsable. Por cada mueble, plantamos tres árboles.</p>
-          </div>
-        </div>
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">02</div>
-          <div>
-            <h4 class="text-xl mb-2">Ensambles Sin Tornillos</h4>
-            <p class="text-wood-400 text-sm">Utilizamos técnicas tradicionales de cola de milano y caja y espiga que garantizan una vida útil centenaria.</p>
-          </div>
-        </div>
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">03</div>
-          <div>
-            <h4 class="text-xl mb-2">Trato Directo con el Maestro</h4>
-            <p class="text-wood-400 text-sm">No hay intermediarios. Hablas directamente con el equipo que dará forma a tu madera.</p>
-          </div>
-        </div>
-        <div class="flex gap-6">
-          <div class="text-wood-400 text-4xl font-serif">04</div>
-          <div>
-            <h4 class="text-xl mb-2">Garantía Vitalicia</h4>
-            <p class="text-wood-400 text-sm">Nuestros muebles no tienen fecha de caducidad. Ofrecemos mantenimiento gratuito cada 5 años.</p>
-          </div>
-        </div>
+        {
+          differenciators.map( ({title, description}, index) => (
+            <div class="flex gap-6">
+              <div class="text-wood-400 text-4xl font-serif">{ (index + 1) > 9 ? (index+1) : `0${index+1}`}</div>
+              <div>
+                <h4 class="text-xl mb-2">{ title }</h4>
+                <p class="text-wood-400 text-sm">{ description }</p>
+              </div>
+            </div>
+          ))
+        }
+        
       </div>
     </div>
   </section>

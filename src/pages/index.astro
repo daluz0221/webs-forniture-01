@@ -8,6 +8,7 @@ import Process from '../components/Process.astro';
 import AboutTeaser from '../components/AboutTeaser.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CTA from '../components/CTA.astro';
+import type { TestimonialMetrics } from '../interfaces/home';
 
 
 try{
@@ -22,11 +23,7 @@ try{
 }
 
 
-try {
-  
-} catch (error) {
-  
-}
+
 
 
 const benefits = [
@@ -86,7 +83,7 @@ const testimonials = [
   { author: "Carlos Ruiz", role: "Arquitecto", content: "La calidad del nogal es impresionante. Se nota el trabajo artesanal en cada esquina.", rating: 5 }
 ];
 
-const TestimonialMetrics = [
+const TestimonialMetrics: TestimonialMetrics[] = [
   {metric: "2.5k+", text: "Escritorios"},
   {metric: "4.9/5", text: "Satisfacción"},
   {metric: "100%", text: "FSC Certified"},

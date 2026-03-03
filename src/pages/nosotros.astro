@@ -14,6 +14,71 @@ const introInfo: IntroAboutI = {
   description: "En Bosque & Escoplo no fabricamos muebles en serie. Esculpimos piezas únicas pensando en el herencia que dejarás a los que vienen después."
 }
 
+const historyInfo = {
+  title:'Nuestra Historia',
+  image:'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=1000',
+  image_alt:'nuestro taller',
+  content:'bastante contenido distribuido en texto xD',
+}
+
+
+const aboutItems = [
+  {
+    title: 'Misión',
+    description: 'Crear mobiliario que sea el centro de hogares inspiradores, promoviendo el diseño consciente y el uso de materiales nobles.'
+  },
+  {
+    title: 'Visión',
+    description: 'Ser el referente europeo en ebanistería moderna, donde la tradición no se pierde sino que se potencia globalmente.'
+  },
+  {
+    title: 'Valores',
+    description: 'Sostenibilidad radical, respeto absoluto al material y transparencia total en nuestra cadena de suministro.'
+  },
+]
+
+const differenciators = [
+  {
+    title: 'Madera Sostenible Certificada',
+    description: 'Solo trabajamos con bosques gestionados de forma responsable. Por cada mueble, plantamos tres árboles.'
+  },
+  {
+    title: 'Ensambles Sin Tornillos',
+    description: 'Utilizamos técnicas tradicionales de cola de milano y caja y espiga que garantizan una vida útil centenaria.'
+  },
+  {
+    title: 'Trato Directo con el Maestro',
+    description: 'No hay intermediarios. Hablas directamente con el equipo que dará forma a tu madera.'
+  },
+  {
+    title: 'Garantía Vitalicia',
+    description: 'Nuestros muebles no tienen fecha de caducidad. Ofrecemos mantenimiento gratuito cada 5 años.'
+  },
+]
+
+const teamMembers = [
+  {
+    name: 'Master 1',
+    role: 'Especialista en madera',
+    image: 'https://i.pravatar.cc/400?img=11'
+  },
+  {
+    name: 'Master 2',
+    role: 'Especialista en acabados',
+    image: 'https://i.pravatar.cc/400?img=21'
+  },
+  {
+    name: 'Master 3',
+    role: 'Especialista en artesanias',
+    image: 'https://i.pravatar.cc/400?img=31'
+  },
+  {
+    name: 'Master 4',
+    role: 'Especialista en labrados',
+    image: 'https://i.pravatar.cc/400?img=41'
+  },
+]
+
 ---
 
 <Layout title="Sobre Nosotros">
@@ -23,16 +88,26 @@ const introInfo: IntroAboutI = {
   />
 
   <!-- Historia, este va -->
-  <HistoryAbout />
+  <HistoryAbout
+    historyInfo={historyInfo}
+  />
 
   <!-- Misión / Visión / Valores | este va -->
-  <VisionAbout />
+  <VisionAbout 
+    aboutVisionItems={aboutItems}
+  />
 
   <!-- Diferenciadores | este va -->
-   <DifferentiatorsAbout />
+   <DifferentiatorsAbout 
+    title='¿Por qué elegirnos?'
+    differenciators={differenciators}
+   />
   
 
   <!-- Equipo | No va-->
 
-  <TeamAbout />
+  <TeamAbout 
+    title='El Equipo Detrás'
+  teamMembers={teamMembers}
+  />
 </Layout>

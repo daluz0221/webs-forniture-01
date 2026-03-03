@@ -1,0 +1,18 @@
+---
+import type { Product } from "../../interfaces/products";
+import ProductItem from "./ProductItem.astro";
+
+interface Props {
+    products: Product[];
+}
+
+const { products } = Astro.props;
+---
+
+<div class="space-y-32">
+    {
+        products.map((product, index) => (
+            <ProductItem product={product} index={index} />
+        ))
+    }
+</div>
